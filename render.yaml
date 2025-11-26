@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: gpt-sheet-logger
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port 10000
+    envVars:
+      - key: SPREADSHEET_ID
+        value: 1hsROvFq-u8g8BwPfNZ8m7ZXbWSwR8wT7dFm2rm-CF_k  # thay bằng ID file của bạn
+      - key: GOOGLE_CREDS_JSON
+        value: <DÁN FILE JSON Ở ĐÂY (dưới dạng chuỗi JSON)>
